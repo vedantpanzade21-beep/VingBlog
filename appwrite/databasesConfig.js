@@ -1,0 +1,261 @@
+
+import conf from '../conf/confi';
+import { Client, TablesDB, Storage, Query, ID } from 'appwrite';
+
+export class DServices {
+    client = new Client();
+    databases;
+    storage;
+
+    constructor() {
+        this.client
+            .setEndpoint(conf.VITEURL)
+            .setProject(conf.VITEPROJECTID);
+
+        this.databases = new TablesDB(this.client);
+        this.storage = new Storage(this.client);
+    }
+
+    // CREATE POST
+    async createPost({
+        title,
+        content,
+        featuredImage,
+        slug,
+        status,
+        userId,
+        category,
+        username
+    }) {
+        try {
+            return await this.databases.createRow({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITETABLEID,
+                rowId: ID.unique(),
+                data: {
+                    title,
+                    content,
+                    featuredImage,
+                    slug,
+                    status,
+                    userId,
+                    category,
+                    username
+                   
+                }
+            });
+        } catch (error) {
+            console.error("createPost:", error);
+            throw error;
+        }
+    }
+
+    // UPDATE POST
+    async updatePost({
+        rowId,
+        title,
+        content,
+        featuredImage,
+        slug,
+        status,
+        category
+    }) {
+        try {
+            return await this.databases.updateRow({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITETABLEID,
+                rowId,
+                data: {
+                    title,
+                    content,
+                    featuredImage,
+                    slug,
+                    status,
+                    category
+                }
+            });
+        } catch (error) {
+            console.error("updatePost:", error);
+            throw error;
+        }
+    }
+// CREATE USER
+async createUser({ userId, username }) {
+    try {
+        return await this.databases.createRow({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEUSERTABLEID,
+            rowId: ID.unique(),
+            data: {
+                userId,
+                username
+            }
+        });
+    } catch (error) {
+        console.error("createUser:", error);
+        throw error;
+    }
+}
+async getUser({ userId }) {
+    try {
+        const result = await this.databases.listRows({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEUSERTABLEID,
+            queries: [Query.equal("userId", userId)]
+        });
+
+        return result.rows[0] || null;
+
+    } catch (error) {
+        console.error("getUser:", error);
+        throw error;
+    }
+}
+    // DELETE POST
+    async deletePost({ rowId }) {
+        try {
+            await this.databases.deleteRow({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITETABLEID,
+                rowId
+            });
+
+            return true;
+        } catch (error) {
+            console.error("deletePost:", error);
+            throw error;
+        }
+    }
+
+    // GET SINGLE POST
+    async getPost({ rowId }) {
+        try {
+            return await this.databases.getRow({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITETABLEID,
+                rowId
+            });
+        } catch (error) {
+            console.error("getPost:", error);
+            throw error;
+        }
+    }
+
+    // GET ALL POSTS
+    async getPosts({
+        queries = [Query.equal("status", "active")]
+    } = {}) {
+        try {
+            return await this.databases.listRows({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITETABLEID,
+                queries
+            });
+        } catch (error) {
+            console.error("getPosts:", error);
+            throw error;
+        }
+    }
+
+    // CREATE FILE
+    async createFile({ file }) {
+        try {
+            return await this.storage.createFile({
+                bucketId: conf.VITEBUCKETID,
+                fileId: ID.unique(),
+                file
+            });
+        } catch (error) {
+            console.error("createFile:", error);
+            throw error;
+        }
+    }
+
+    // DELETE FILE
+    async deleteFile({ fileId }) {
+        try {
+            await this.storage.deleteFile({
+                bucketId: conf.VITEBUCKETID,
+                fileId
+            });
+
+            return true;
+        } catch (error) {
+            console.error("deleteFile:", error);
+            throw error;
+        }
+    }
+
+    // GET FILE PREVIEW
+    getPreviewFile({ fileId }) {
+        return this.storage.getFileView({
+            bucketId: conf.VITEBUCKETID,
+            fileId
+        });
+    }
+
+    // LIKES 
+   async createLike(userId, postId) {
+    try {
+      return await this.databases.createRow({
+        databaseId: conf.VITEDATABASEID,
+        tableId: conf.VITELIKESTABLEID,
+        rowId:ID.unique(),
+        data: {
+            userId:userId,
+            postId:postId
+        }
+      })
+    } catch (error) {
+        console.log("Appwrite service :: createLike :: error", error);
+        throw error;
+    }
+}
+   async removeLike(likeId) {
+    try {
+      return await this.databases.deleteRow({
+        databaseId:conf.VITEDATABASEID,
+        tableId:conf.VITELIKESTABLEID,
+        rowId:likeId
+       })
+
+    } catch (error) {
+        console.log("Appwrite service :: removeLike :: error", error);
+        throw error;
+    }
+}
+   async getLikes(postId) {
+    try {
+       return await this.databases.listRows({
+        databaseId:conf.VITEDATABASEID,
+        tableId:conf.VITELIKESTABLEID,
+        queries:[Query.equal('postId' , postId)]
+       })
+
+    } catch (error) {
+        console.log("Appwrite service :: getLikes :: error", error);
+        throw error;
+    }
+}
+   async getUserLike(userId, postId) {
+    try {
+        this.databases.listRows({
+             databaseId:conf.VITEDATABASEID,
+        tableId:conf.VITELIKESTABLEID,
+        queries: [
+            Query.equal('userId', userId),
+            Query.equal('postId', postId)
+        ]
+        })
+
+    } catch (error) {
+        console.log("Appwrite service :: getUserLike :: error", error);
+        throw error;
+    }
+}
+
+
+}
+const service = new DServices();
+
+export default service;

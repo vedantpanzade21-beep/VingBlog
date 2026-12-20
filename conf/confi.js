@@ -1,0 +1,13 @@
+
+
+const conf = {
+    VITEURL: String(import.meta.env.VITE_APPWRITE_URL),
+    VITEPROJECTID: String(import.meta.env.VITE_APPWRITE_PROJECT_ID),
+    VITEDATABASEID: String(import.meta.env.VITE_APPWRITE_DATABASE_ID),
+    VITETABLEID: String(import.meta.env.VITE_APPWRITE_TABLE_ID),
+    VITEBUCKETID: String(import.meta.env.VITE_APPWRITE_BUCKET_ID),
+    VITEUSERTABLEID : String(import.meta.env.VITE_APPWRITE_USER_TABLE_ID),
+    VITELIKESTABLEID : String(import.meta.env.VITE_APPWRITE_LIKES_TABLE_ID)
+}
+
+export default conf

@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --accent-color: #0891B2;
+}
+
+/* ==============================
+   BASE ACCENT
+============================== */
+
+@utility accent-bg {
+    background-color: var(--accent-color);
+}
+
+@utility accent-text {
+    color: var(--accent-color);
+}
+
+@utility accent-border {
+    border-color: var(--accent-color);
+}
+
+@utility accent-shadow {
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color) 30%, transparent);
+}
+
+/* ==============================
+   BACKGROUND - WHITE MIX
+============================== */
+
+@utility accent-bg-5 {
+    background-color: color-mix(in srgb, var(--accent-color) 5%, white);
+}
+@utility accent-bg-10 {
+    background-color: color-mix(in srgb, var(--accent-color) 10%, white);
+}
+@utility accent-bg-15 {
+    background-color: color-mix(in srgb, var(--accent-color) 15%, white);
+}
+@utility accent-bg-20 {
+    background-color: color-mix(in srgb, var(--accent-color) 20%, white);
+}
+@utility accent-bg-25 {
+    background-color: color-mix(in srgb, var(--accent-color) 25%, white);
+}
+@utility accent-bg-30 {
+    background-color: color-mix(in srgb, var(--accent-color) 30%, white);
+}
+@utility accent-bg-40 {
+    background-color: color-mix(in srgb, var(--accent-color) 40%, white);
+}
+@utility accent-bg-50 {
+    background-color: color-mix(in srgb, var(--accent-color) 50%, white);
+}
+@utility accent-bg-60 {
+    background-color: color-mix(in srgb, var(--accent-color) 60%, white);
+}
+@utility accent-bg-70 {
+    background-color: color-mix(in srgb, var(--accent-color) 70%, white);
+}
+@utility accent-bg-80 {
+    background-color: color-mix(in srgb, var(--accent-color) 80%, white);
+}
+@utility accent-bg-90 {
+    background-color: color-mix(in srgb, var(--accent-color) 90%, white);
+}
+
+/* ==============================
+   BACKGROUND - BLACK MIX
+============================== */
+
+@utility accent-dark-10 {
+    background-color: color-mix(in srgb, var(--accent-color) 10%, black);
+}
+@utility accent-dark-20 {
+    background-color: color-mix(in srgb, var(--accent-color) 20%, black);
+}
+@utility accent-dark-30 {
+    background-color: color-mix(in srgb, var(--accent-color) 30%, black);
+}
+@utility accent-dark-40 {
+    background-color: color-mix(in srgb, var(--accent-color) 40%, black);
+}
+@utility accent-dark-50 {
+    background-color: color-mix(in srgb, var(--accent-color) 50%, black);
+}
+@utility accent-dark-60 {
+    background-color: color-mix(in srgb, var(--accent-color) 60%, black);
+}
+@utility accent-dark-70 {
+    background-color: color-mix(in srgb, var(--accent-color) 70%, black);
+}
+@utility accent-dark-80 {
+    background-color: color-mix(in srgb, var(--accent-color) 80%, black);
+}
+@utility accent-dark-90 {
+    background-color: color-mix(in srgb, var(--accent-color) 90%, black);
+}
+
+/* ==============================
+   TEXT VARIATIONS
+============================== */
+
+@utility accent-text-10 {
+    color: color-mix(in srgb, var(--accent-color) 10%, white);
+}
+@utility accent-text-20 {
+    color: color-mix(in srgb, var(--accent-color) 20%, white);
+}
+@utility accent-text-30 {
+    color: color-mix(in srgb, var(--accent-color) 30%, white);
+}
+@utility accent-text-40 {
+    color: color-mix(in srgb, var(--accent-color) 40%, white);
+}
+@utility accent-text-50 {
+    color: color-mix(in srgb, var(--accent-color) 50%, white);
+}
+@utility accent-text-60 {
+    color: color-mix(in srgb, var(--accent-color) 60%, white);
+}
+@utility accent-text-70 {
+    color: color-mix(in srgb, var(--accent-color) 70%, white);
+}
+@utility accent-text-80 {
+    color: color-mix(in srgb, var(--accent-color) 80%, white);
+}
+@utility accent-text-90 {
+    color: color-mix(in srgb, var(--accent-color) 90%, white);
+}
+
+/* ==============================
+   BORDER VARIATIONS
+============================== */
+
+@utility accent-border-10 {
+    border-color: color-mix(in srgb, var(--accent-color) 10%, white);
+}
+@utility accent-border-20 {
+    border-color: color-mix(in srgb, var(--accent-color) 20%, white);
+}
+@utility accent-border-30 {
+    border-color: color-mix(in srgb, var(--accent-color) 30%, white);
+}
+@utility accent-border-40 {
+    border-color: color-mix(in srgb, var(--accent-color) 40%, white);
+}
+@utility accent-border-50 {
+    border-color: color-mix(in srgb, var(--accent-color) 50%, white);
+}
+@utility accent-border-60 {
+    border-color: color-mix(in srgb, var(--accent-color) 60%, white);
+}
+@utility accent-border-70 {
+    border-color: color-mix(in srgb, var(--accent-color) 70%, white);
+}
+@utility accent-border-80 {
+    border-color: color-mix(in srgb, var(--accent-color) 80%, white);
+}
+@utility accent-border-90 {
+    border-color: color-mix(in srgb, var(--accent-color) 90%, white);
+}
+
+/* ==============================
+   LIGHT VARIATIONS
+============================== */
+
+@utility accent-light {
+    background-color: color-mix(in srgb, var(--accent-color) 15%, white);
+}
+@utility accent-light-30 {
+    background-color: color-mix(in srgb, var(--accent-color) 30%, white);
+}
+@utility accent-light-50 {
+    background-color: color-mix(in srgb, var(--accent-color) 50%, white);
+}
+
+/* ==============================
+   DARK VARIATIONS
+============================== */
+
+@utility accent-dark {
+    background-color: color-mix(in srgb, var(--accent-color) 70%, black);
+}
+@utility accent-dark-80 {
+    background-color: color-mix(in srgb, var(--accent-color) 80%, black);
+}
+@utility accent-dark-90 {
+    background-color: color-mix(in srgb, var(--accent-color) 90%, black);
+}
+
+/* ==============================
+   SHADOW VARIATIONS
+============================== */
+
+@utility accent-shadow-sm {
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--accent-color) 15%, transparent);
+}
+@utility accent-shadow {
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color) 30%, transparent);
+}
+@utility accent-shadow-lg {
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color) 40%, transparent);
+}
