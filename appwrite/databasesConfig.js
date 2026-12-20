@@ -253,8 +253,76 @@ async getUser({ userId }) {
         throw error;
     }
 }
+    // Comments 
 
-
+    async createComment(userId , postId , comment) {
+        try {
+            return await this.databases.createRow({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITECOMMENTSTABLEID,
+                rowId:ID.unique(),
+                data: {
+                    userId,
+                    postId,
+                    comment
+                }
+            })
+        } catch (error) {
+             console.log("Appwrite service :: createComment :: error", error);
+        throw error;
+        }
+    }
+    async deleteComment(commentId){
+        try {
+            return await this.databases.deleteRow({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITECOMMENTSTABLEID,
+                rowId:commentId
+            })
+        } catch (error) {
+              console.log("Appwrite service :: deleteComment :: error", error);
+        throw error;
+        }
+    }
+    async getUserComment(userId){
+        try {
+            return await this.databases.listRows({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITECOMMENTSTABLEID,
+                queries : [Query.equal("userId" , userId)]
+            })
+        } catch (error) {
+            console.log("Appwrite service :: getUSerComment :: error", error);
+            throw error
+        }
+    }
+    async getComments(postId){
+        try {
+            return await this.databases.listRows({
+                 databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITECOMMENTSTABLEID,
+                queries : [Query.equal("postId" , postId)]
+            })
+        } catch (error) {
+             console.log("Appwrite service :: getComments :: error", error);
+            throw error
+        }
+    }
+    async  updateComment(commentId , comment) {
+        try {
+            return await this.databases.updateRow({
+                databaseId: conf.VITEDATABASEID,
+                tableId:conf.VITECOMMENTSTABLEID,
+                rowId:commentId,
+                data: {
+                    comment
+                }
+            })
+        } catch (error) {
+             console.log("Appwrite service :: updateComment :: error", error);
+            throw error
+        }
+}
 }
 const service = new DServices();
 

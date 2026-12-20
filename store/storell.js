@@ -6,6 +6,7 @@ import { colorReducer } from '../theme/colorslice'
 import { searchReducer } from '../slices/SearchSlice'
 import { categoryReducer } from '../slices/CategorySlice'
 import { likeReducer } from '../slices/likeSlice'
+import { commentReducer } from '../slices/commentSlice'
 export const store = configureStore({
     reducer: {
        auth:authreducer,
@@ -13,6 +14,7 @@ export const store = configureStore({
        colors: colorReducer,
        search:searchReducer,
        category:categoryReducer,
-       like : likeReducer
+       like :likeReducer,
+       comment:commentReducer
     }
 })

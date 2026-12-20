@@ -218,9 +218,11 @@ function Loginpage() {
                             flex items-center justify-center
                             rounded-xl
                             text-white
+
                             font-semibold tracking-wide
                             shadow-lg shadow-blue-600/10
-                            accent-bg
+                            accent-bg-90
+                            hover:accent-bg
                             hover:accent-shadow
                             hover:-translate-y-0.5
                             active:scale-[0.98]

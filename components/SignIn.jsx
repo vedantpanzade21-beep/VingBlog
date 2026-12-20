@@ -229,10 +229,10 @@ function SignIn() {
                             w-full py-3.5
                             flex items-center justify-center
                             rounded-xl
-                            bg-cyan-800 text-white
+                            accent-bg-90 text-white
                             font-semibold tracking-wide
                             shadow-lg shadow-blue-600/10
-                            hover:bg-cyan-900
+                            hover:accent-bg
                             hover:accent-shadow
                             dark:hover:accent-shadow
                             hover:-translate-y-0.5

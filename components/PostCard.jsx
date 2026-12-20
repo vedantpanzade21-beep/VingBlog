@@ -6,6 +6,7 @@ import parse from 'html-react-parser';
 import { Heart } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getuserLike, deleteLike, getLikes } from '../slices/likeSlice';
+import ShareButton from './ShareButton'
 function PostCard({ post }) {
     const [author, setauthor] = React.useState(null);
     const dispatch = useDispatch();
@@ -19,6 +20,19 @@ function PostCard({ post }) {
 
     const { likes, userLike, likeId } = postLike;
     const userId = useSelector((state) => state.auth?.userData?.$id);
+    const handleShare = async () => {
+      const url = `${window.location.origin}/post/${post?.slug}`;
+
+      if(navigator.share) {
+        await navigator.share({
+          title : post.title,
+          url: url
+        })
+      }else {
+        await navigator.clipboard.writeText(url);
+        alert("Link Copied")
+      }
+  }
     useEffect(() => {
         if (!userId) return;
         service.getUserLike(userId, post.$id)
@@ -96,6 +110,7 @@ function PostCard({ post }) {
                 console.error('Author fetch error:', error);
             });
     }, [post.userId]);
+
 
     return (
         <Link
@@ -202,6 +217,9 @@ function PostCard({ post }) {
                                     {likes}
                                 </span>
                             </button>
+                             <ShareButton 
+          onClick={handleShare}
+          />
                         </div>
                     </div>
 
