@@ -323,6 +323,88 @@ async getUser({ userId }) {
             throw error
         }
 }
+    // bookmark
+    async createBookMark({data}){
+        try {
+            return await this.databases.createRow({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITEBOOKMARKTABLEID,
+                rowId:ID.unique(),
+                data: data
+            })
+        } catch (error) {
+               console.log("Appwrite service :: createBookMark :: error", error);
+            throw error
+        }
+    }
+    async deleteBookMark(bookMarkId){
+        try {
+            return await this.databases.deleteRow({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITEBOOKMARKTABLEID,
+                rowId:bookMarkId
+            })
+        } catch (error) {
+            console.log("Appwrite service :: deleteBookMark :: error", error);
+            throw error
+        }
+    }
+    async getUserBookMarks(userId){
+        try {
+            return await this.databases.listRows({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITEBOOKMARKTABLEID,
+                queries : [
+                    Query.equal("userId" , userId)
+                ]
+            })
+        } catch (error) {
+              console.log("Appwrite service :: getBookMarks :: error", error);
+            throw error
+        }
+    }
+    // views
+    async createView(userId , postId){
+        try {
+            const existingView = await this.databases.listRows({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITEVIEWSTALBEID,
+                queries:[
+                    Query.equal("postId" , postId),
+                    Query.equal("userId" , userId)
+                ]   
+            })
+            if(existingView.rows.length > 0){
+                return existingView.rows[0];
+            }
+
+            return await this.databases.createRow({
+                databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITEVIEWSTALBEID,
+                rowId : ID.unique(),
+                data : {
+                    userId,
+                    postId
+                }
+            })
+        } catch (error) {
+             console.log("Appwrite service :: createView :: error", error);
+            throw error
+        }
+    }
+
+    async getPostViews(postId){
+        try {
+            return await this.databases.listRows({
+                  databaseId:conf.VITEDATABASEID,
+                tableId:conf.VITEVIEWSTALBEID,
+                queries : [Query.equal("postId" , postId)]
+            })
+        } catch (error) {
+            console.log("Appwrite service :: getViews :: error", error);
+            throw error
+        }
+    }
 }
 const service = new DServices();
 

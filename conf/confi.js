@@ -8,7 +8,9 @@ const conf = {
     VITEBUCKETID: String(import.meta.env.VITE_APPWRITE_BUCKET_ID),
     VITEUSERTABLEID : String(import.meta.env.VITE_APPWRITE_USER_TABLE_ID),
     VITELIKESTABLEID : String(import.meta.env.VITE_APPWRITE_LIKES_TABLE_ID),
-    VITECOMMENTSTABLEID : String(import.meta.env.VITE_APPWRITE_COMMENT_TABLE_ID)
+    VITECOMMENTSTABLEID : String(import.meta.env.VITE_APPWRITE_COMMENT_TABLE_ID),
+    VITEBOOKMARKTABLEID : String(import.meta.env.VITE_APPWRITE_BOOKMARK_TABLE_ID ),
+    VITEVIEWSTALBEID : String(import.meta.env.VITE_APPWRITE_VIEWS_TALBE_ID )
 }
 
 export default conf

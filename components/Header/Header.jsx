@@ -36,6 +36,11 @@ function Header ({
              name : "Add Post",
             slug: '/add-post',
             isactive: authstatus,
+        },
+        {
+              name : "Saved Posts",
+            slug: '/saved-posts',
+            isactive: authstatus,
         }
     ]
     return (

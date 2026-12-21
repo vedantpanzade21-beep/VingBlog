@@ -7,6 +7,7 @@ import { searchReducer } from '../slices/SearchSlice'
 import { categoryReducer } from '../slices/CategorySlice'
 import { likeReducer } from '../slices/likeSlice'
 import { commentReducer } from '../slices/commentSlice'
+import {bookMarkReducer} from '../slices/bookMarkSlice'
 export const store = configureStore({
     reducer: {
        auth:authreducer,
@@ -15,6 +16,7 @@ export const store = configureStore({
        search:searchReducer,
        category:categoryReducer,
        like :likeReducer,
-       comment:commentReducer
+       comment:commentReducer,
+       bookmark:bookMarkReducer
     }
 })

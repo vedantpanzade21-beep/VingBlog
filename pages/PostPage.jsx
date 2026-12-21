@@ -63,6 +63,22 @@ export default function PostPage() {
       cancelled = true;
     };
   }, [slug, naviforce]);
+  useEffect(() => {
+    if(!post?.$id || !userData?.$id) return;
+      const registerView = async () => {
+         await service.createView(userData.$id , post.$id)
+         .catch((error) => {
+          console.log(error);
+          
+         })
+
+      }
+      const timerId = setTimeout(registerView , 3000);
+
+      return  () => {
+          clearTimeout(timerId);
+      }
+  } ,[userData?.$id , post?.$id])
   const deletepost = async () => {
     try {
       const status = await service.deletePost({
@@ -266,7 +282,6 @@ export default function PostPage() {
               />
             </div>
           )}
-
         </div>
       </Container>
     </div>

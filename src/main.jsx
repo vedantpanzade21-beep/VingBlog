@@ -13,6 +13,7 @@ import Allpost from '../pages/Allpost.jsx'
 import Editpost from '../pages/Editpost.jsx'
 import PostPage from '../pages/PostPage.jsx'
 import AddPost from '../pages/addPost.jsx'
+import SavedPost from '../pages/SavedPost.jsx'
 const router = createBrowserRouter([
   {
     path: '/',
@@ -59,6 +60,14 @@ const router = createBrowserRouter([
         element: (
           <Protected authenticated = {true}>
               <Editpost />
+          </Protected>
+        )
+      },
+      {
+        path: '/saved-posts',
+        element : (
+          <Protected authenticated = {true}>
+            <SavedPost />
           </Protected>
         )
       },

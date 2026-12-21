@@ -27,7 +27,7 @@ export class AuthServices {
             if (userAccount) {
                 await service.createUser({
                     userId: userAccount.$id,
-                    username
+                    name
                 })
                 return await this.login({ email, password });
             }

@@ -33,7 +33,7 @@ export default function CommentsList({ comments, onDelete, onEdit, userId }) {
                     >
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium">
-                                {comment.name || "User"}
+                                {comment.username || "User"}
                             </p>
 
                             {editingId === comment.$id ? (
