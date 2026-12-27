@@ -14,11 +14,11 @@ export default function SearchbtnIcon(){
         }
     }
     return(
-        <div className='h-20 bg-gray-200 dark:bg-zinc-700
-         w-20 flex justify-center items-center p-0.5'>
+        <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gray-200 p-0.5 dark:bg-zinc-800">
             <button
             onClick={handleSearchClick}
-            className='h-13 w-13 flex rounded-full accent-bg justify-center items-center p-0.5'
+            aria-label="Search posts"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full accent-bg"
             >
                 <SearchIcon 
                 size={26}

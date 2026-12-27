@@ -15,9 +15,15 @@ export const authslice = createSlice({
         logOut : (state) => {
             state.status = false,
             state.userData = null
+        },
+        upadateUser : (state , action) => {
+            state.userData = {
+                ...state.userData,
+                ...action.payload
+            }
         }
     }
  })
 
- export const {login , logOut} = authslice.actions;
+ export const {login , logOut , upadateUser } = authslice.actions;
  export const authreducer = authslice.reducer;

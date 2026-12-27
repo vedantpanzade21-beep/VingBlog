@@ -1,84 +1,86 @@
 
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import {  Container, Logo, Logoutbtn } from '../indexs';
+import { Container, Logo } from '../indexs';
 import Adjustbtn from '../Adjustbtn';
+import UserButton from '../USER SETTING INFORMATION/LogUserLogo/UserLogo';
+import service from '../../appwrite/databasesConfig';
 
-
-function Header ({
-    isOpen, 
-    onToggle
-}) {
+function Header({ isOpen, onToggle , isCick }) {
     const authstatus = useSelector((state) => state.auth?.status);
     const naviforce = useNavigate();
+    const userData = useSelector((state) => state.auth?.userData);
+    const avatar = userData?.avatarUrl
+        ? service.getAvatar({ fileId: userData.avatarUrl })
+        : null;
     const navTitle = [
-        {
-            name : "Home",
-            slug: '/',
-            isactive: true,
-        },
-        {
-             name : "Login",
-            slug: '/login', 
-            isactive: !authstatus,
-        },
-        {
-             name : "SignIN",
-            slug: '/signin',
-            isactive: !authstatus,
-        },
-        {
-             name : "All Posts",
-            slug: '/all-posts',
-            isactive: authstatus,
-        },
-         {
-             name : "Add Post",
-            slug: '/add-post',
-            isactive: authstatus,
-        },
-        {
-              name : "Saved Posts",
-            slug: '/saved-posts',
-            isactive: authstatus,
-        }
-    ]
+        { name: "Home", slug: '/', isactive: true },
+        { name: "Login", slug: '/login', isactive: !authstatus },
+        { name: "SignIN", slug: '/signin', isactive: !authstatus },
+        { name: "All Posts", slug: '/all-posts', isactive: authstatus },
+        { name: "Add Post", slug: '/add-post', isactive: authstatus },
+        { name: "Saved Posts", slug: '/saved-posts', isactive: authstatus }
+    ];
+
     return (
         <Container>
-            <nav className='h-1/2 accent-bg flex items-center justify-center gap-96'>
-            <Logo 
-            className='text-white'
-            />
-        <div>
-            <ul className='flex justify-center items-center gap-16 '>
-          {
-            navTitle.map((title) => title.isactive ? (
-                <li key={title.name}
-                className='text-gray-200 font-bold  hover:text-gray-300 transition-all'
-                >
-                   <button
-                   className='cursor-pointer'
-                   onClick={() => naviforce(title.slug)}
-                   > 
-                   {title.name}
-                   </button>
-                </li>
-            ) : null)
-          }
-          {authstatus && (
-            <li>
-                <Logoutbtn/>
-            </li>
-          )}
-          <Adjustbtn
-          toggle={onToggle}
-          isOpen={isOpen}
-          />
-          
-          </ul>
-        </div>
-        </nav>
+            <nav className="
+                w-full accent-bg
+                flex flex-col sm:flex-row
+                items-center justify-between
+                gap-4 sm:gap-6
+                px-4 sm:px-6 lg:px-10
+                py-4
+                
+            ">
+                <Logo className="text-white shrink-0" />
 
+                <div className="w-full sm:w-auto">
+                    <ul className="
+                        flex flex-wrap
+                        justify-center sm:justify-end
+                        items-center
+                        gap-x-3 sm:gap-x-5 lg:gap-x-8
+                        gap-y-2 sm:gap-y-3
+                    ">
+                        {navTitle.map((title) => title.isactive ? (
+                            <li
+                                key={title.name}
+                                className="
+                                    text-gray-200
+                                    font-bold
+                                    text-xs sm:text-sm lg:text-base
+                                    hover:text-white
+                                    transition-colors duration-200
+                                "
+                            >
+                                <button
+                                    className="cursor-pointer whitespace-nowrap"
+                                    onClick={() => naviforce(title.slug)}
+                                >
+                                    {title.name}
+                                </button>
+                            </li>
+                        ) : null)}
+
+                        <li className="shrink-0">
+                            <Adjustbtn
+                                toggle={onToggle}
+                                isOpen={isOpen}
+                            />
+                        </li>
+                         {authstatus && (
+                           <li className='shrink-0'>
+                             <UserButton 
+                             onClick={isCick}
+                             username={userData?.name}
+                             avatorUrl={avatar}
+                             />
+                           </li>
+                        )}
+                    </ul>
+                </div>
+            </nav>
         </Container>
     );
 }

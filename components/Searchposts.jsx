@@ -1,10 +1,10 @@
-import React from 'react';
+
 import { useSearchPosts } from '../hooks/usePosts';
 import PostCard from './PostCard';
 export default function Searchposts ()  {
     const {ResultSearch} = useSearchPosts()
     return (
-       <div className="max-w-2xl mx-auto border-x border-gray-200 dark:border-zinc-800">
+       <div className="mx-auto w-full max-w-2xl border-x border-gray-200 dark:border-zinc-800">
 
                         {ResultSearch.map((post) => (
                             <div

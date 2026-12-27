@@ -3,17 +3,19 @@ import authservice from '../appwrite/authantication';
 import { useDispatch  , useSelector} from 'react-redux';
 import { login, logOut } from '../slices/slices';
 import { Header, Footer, Logo } from "../components/indexs";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 import { LoaderCircle } from "lucide-react";
 import AdjustBox from "../components/Addjustmentbox/AdjustBox";
-import conf from "../conf/confi";
+import SettingBox from "../components/USER SETTING INFORMATION/UserSettingBox/SettingBox";
 
 export default function App() {
 
     const [loading, setLoading] = useState(true);
     const [click, setclick] = useState(false);
+    const [userclick , setUserClick] = useState(false);
     const dispatch = useDispatch();
     const mode = useSelector((state) => state.theme?.thememode);
+    const status = useSelector((state) => state.auth?.status)
     const colors = useSelector((state) => state.colors?.color)
      useEffect(() => {
             document.documentElement.classList.remove("light" , "dark");
@@ -66,6 +68,7 @@ export default function App() {
             <Header
             isOpen={click}
             onToggle={() => setclick(!click)}
+            isCick={() => setUserClick(!userclick)}
             />
             {click && (
                 <AdjustBox 
@@ -73,7 +76,12 @@ export default function App() {
                 onToggle={() => setclick(!click)}
                 />
             )}
-            <main className="w-full flex-1">
+            {userclick && status  && (
+                <SettingBox
+                onEdit={() => Navigate('/edit-profile')}
+                />
+            )}
+            <main className="w-full min-w-0 flex-1">
                 <Outlet />
             </main>
 

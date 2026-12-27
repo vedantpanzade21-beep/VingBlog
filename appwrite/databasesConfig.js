@@ -25,7 +25,7 @@ export class DServices {
         status,
         userId,
         category,
-        username
+        name
     }) {
         try {
             return await this.databases.createRow({
@@ -40,7 +40,7 @@ export class DServices {
                     status,
                     userId,
                     category,
-                    username
+                    name
                    
                 }
             });
@@ -80,7 +80,7 @@ export class DServices {
         }
     }
 // CREATE USER
-async createUser({ userId, username }) {
+async createUser({ userId, name }) {
     try {
         return await this.databases.createRow({
             databaseId: conf.VITEDATABASEID,
@@ -88,7 +88,7 @@ async createUser({ userId, username }) {
             rowId: ID.unique(),
             data: {
                 userId,
-                username
+                name
             }
         });
     } catch (error) {
@@ -104,7 +104,7 @@ async getUser({ userId }) {
             queries: [Query.equal("userId", userId)]
         });
 
-        return result.rows[0] || null;
+        return result?.rows[0] || null;
 
     } catch (error) {
         console.error("getUser:", error);
@@ -156,7 +156,120 @@ async getUser({ userId }) {
             throw error;
         }
     }
+    // avatar file 
+    async uploadAvatar({file}) {
+    try {
+        const uploadedFile = await this.storage.createFile({
+          bucketId : conf.VITEBUCKETID,
+          fileId : ID.unique(),
+          file
+        });
+        return uploadedFile
+    } catch (error) {
+        console.error("uploadAvatar:", error);
+            throw error;
+    }
+    }
+    getAvatar({ fileId }) {
+        if (!fileId) return null;
 
+        return this.storage.getFileView({
+            bucketId: conf.VITEBUCKETID,
+            fileId,
+            
+        });
+    }
+    async getUserAvatar({userId}){
+        if(!userId) return;
+        return await this.storage.getfile
+    }
+    // UPDATE USER PROFILE
+async updateUser({ rowId, name, avatarFile, oldFileId }) {
+    let uploadedFile = null;
+
+    try {
+        // Upload new avatar if selected
+        if (avatarFile) {
+            uploadedFile = await this.uploadAvatar({
+                file: avatarFile
+            });
+        }
+
+        // Update user row
+        const data = { name };
+
+        if (uploadedFile) {
+            data.avatarUrl = uploadedFile.$id;
+        }
+
+        const updatedUser = await this.databases.updateRow({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEUSERTABLEID,
+            rowId,
+            data
+        });
+
+        // Delete old avatar after successful update
+        if (uploadedFile && oldFileId) {
+            await this.deleteFile({ fileId: oldFileId });
+        }
+
+        return updatedUser;
+
+    } catch (error) {
+        // Clean up newly uploaded file if database update fails
+        if (uploadedFile) {
+            try {
+                await this.deleteFile({ fileId: uploadedFile.$id });
+            } catch (deleteError) {
+                console.error("Avatar cleanup:", deleteError);
+            }
+        }
+
+        console.error("updateUser:", error);
+        throw error;
+    }
+}
+async updateAvatar({ rowId, file, oldFileId }) {
+    try {
+        const uploadedFile = await this.uploadAvatar({ file });
+        const updatedUser = await this.databases.updateRow({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEUSERTABLEID,
+            rowId,
+            data: {
+                avatarUrlId: uploadedFile.$id
+            }
+        });
+        if (oldFileId && oldFileId !== uploadedFile.$id) {
+            await this.deleteFile({ fileId: oldFileId });
+        }
+        return updatedUser;
+    } catch (error) {
+        console.error("updateAvatar:", error);
+        throw error;
+    }
+}
+async removeAvatar({ rowId, fileId }) {
+    try {
+        if (fileId) {
+            await this.deleteFile({ fileId });
+        }
+
+        return await this.databases.updateRow({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEUSERTABLEID,
+            rowId,
+            data: {
+                avatarUrlId: ""
+            }
+        });
+
+    } catch (error) {
+        console.error("removeAvatar:", error);
+        throw error;
+    }
+}
     // CREATE FILE
     async createFile({ file }) {
         try {
@@ -239,7 +352,7 @@ async getUser({ userId }) {
 }
    async getUserLike(userId, postId) {
     try {
-        this.databases.listRows({
+     return await  this.databases.listRows({
              databaseId:conf.VITEDATABASEID,
         tableId:conf.VITELIKESTABLEID,
         queries: [
@@ -402,6 +515,51 @@ async getUser({ userId }) {
             })
         } catch (error) {
             console.log("Appwrite service :: getViews :: error", error);
+            throw error
+        }
+    }
+    // hype
+    async createHype(userId , postId){
+        try {
+            return await this.databases.createRow({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITEHYPETABLEID,
+                rowId : ID.unique(),
+                data: {
+                    userId,
+                    postId
+                }
+            })
+        } catch (error) {
+              console.log("Appwrite service :: createHype :: error", error);
+            throw error
+        }
+    }
+    async getUserHypes(userId){
+        try {
+            return await this.databases.listRows({
+                databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITEHYPETABLEID,
+                queries: [
+                    Query.equal("userId" , userId)
+                ]
+            })
+        } catch (error) {
+             console.log("Appwrite service :: getUserHypes :: error", error);
+            throw error
+        }
+    }
+    async getHypes(postId){
+        try {
+            return await this.databases.listRows({
+                    databaseId: conf.VITEDATABASEID,
+                tableId: conf.VITEHYPETABLEID,
+                queries: [
+                    Query.equal("postId" , postId)
+                ]
+            })
+        } catch (error) {
+              console.log("Appwrite service :: getHypes :: error", error);
             throw error
         }
     }

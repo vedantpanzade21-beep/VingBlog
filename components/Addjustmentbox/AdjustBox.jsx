@@ -9,24 +9,24 @@ export default function AdjustBox({
 }) {
     return (
        <aside
-    className=" fixed   top-20 right-0 overflow-y-auto overflow-x-hidden scroll-smooth z-50 h-[calc(100vh-5rem)] w-150 max-w-[90vw] bg-white dark:bg-zinc-900 border-l border-gray-200 dark:border-gray-800 shadow-xl transition-transform duration-300 ease-in-out">
+    className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto overflow-x-hidden scroll-smooth bg-white shadow-xl dark:bg-zinc-900 sm:inset-x-auto sm:right-0 sm:top-20 sm:h-[calc(100dvh-5rem)] sm:w-[min(36rem,90vw)] sm:border-l sm:border-gray-200 dark:sm:border-gray-800">
                 <Headerf
                 onToggle={onToggle}
                 isOpen={isOpen}
                 />
             <main>
             <div
-            className='m-6'
+            className="m-4 sm:m-6"
             >
                 <ColorAccent />
             </div>
             <div
-             className='m-6'
+             className="m-4 sm:m-6"
             >
                 <ThemeChange />
             </div>
             <div
-             className='m-6'
+             className="m-4 sm:m-6"
             >
               <CustomColor />
             </div>

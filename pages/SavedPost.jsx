@@ -48,13 +48,13 @@ export default function SavedPost() {
             <div className="mx-auto max-w-7xl">
 
                 {/* Header */}
-                <div className="mb-10 flex items-center gap-4">
+                <div className="mb-8 flex items-center gap-3 sm:mb-10 sm:gap-4">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                         <Bookmark size={25} fill="currentColor" />
                     </div>
 
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+                        <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
                             Saved Posts
                         </h1>
                         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -91,7 +91,7 @@ export default function SavedPost() {
 
                 {/* Saved Posts */}
                 {!loading && savedPosts.length > 0 && (
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                         {savedPosts.map((post) => (
                             <PostCard
                                 key={post.$id}

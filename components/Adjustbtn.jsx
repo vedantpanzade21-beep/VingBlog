@@ -5,7 +5,7 @@ export default function Adjustbtn ({
     isOpen
 }) {
     return (
-        <div className='flex justify-center items-center h-10 w-10 accent-bg shadow shadow-white dark:shadow-black rounded-lg border border-white dark:border-black'>
+        <div className='flex justify-center items-center h-10 w-10 accent-bG rounded-lg border border-white dark:border-black'>
            <button
             className='w-full flex justify-center items-center'
            type='button'

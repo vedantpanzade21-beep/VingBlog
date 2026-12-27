@@ -70,24 +70,24 @@ export default function Home() {
 
                 {/* NOT LOGGED IN */}
                 {!authstatus ? (
-                    <div className="flex min-h-screen justify-center items-center gap-3">
+                    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 px-4 text-center sm:flex-row">
                         <AlertTriangle
-                            size={60}
-                            className="text-yellow-500"
+                            size={48}
+                            className="shrink-0 text-yellow-500"
                         />
-                        <h2 className="text-xl text-gray-800 dark:text-gray-200 font-bold">
+                        <h2 className="text-lg font-bold text-gray-800 dark:text-gray-200 sm:text-xl">
                             Login to See and Create Posts
                         </h2>
                     </div>
 
                 // NETWORK ERROR
                 ) : isNetwork ? (
-                    <div className="flex min-h-screen justify-center items-center gap-3">
+                    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 px-4 text-center sm:flex-row">
                         <WifiOff
-                            size={60}
-                            className="text-red-500"
+                            size={48}
+                            className="shrink-0 text-red-500"
                         />
-                        <h2 className="text-xl font-bold">
+                        <h2 className="text-lg font-bold sm:text-xl">
                             Network Error. Please try again.
                         </h2>
                     </div>
@@ -98,19 +98,19 @@ export default function Home() {
 
                 // NO POSTS
                 ) : CategoryResult.length === 0 ? (
-                    <div className="flex min-h-screen justify-center items-center gap-3">
+                    <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 px-4 text-center sm:flex-row">
                         <AlertTriangle
-                            size={60}
-                            className="text-yellow-500"
+                            size={48}
+                            className="shrink-0 text-yellow-500"
                         />
-                        <h2 className="text-xl font-bold text-black dark:text-white">
+                        <h2 className="text-lg font-bold text-black dark:text-white sm:text-xl">
                             No Posts Available
                         </h2>
                     </div>
 
                 // POSTS FEED
                 ) : (
-                    <div className="max-w-2xl mx-auto border-x border-gray-200 dark:border-zinc-800">
+                    <div className="mx-auto w-full max-w-2xl border-x border-gray-200 dark:border-zinc-800">
 
                         {CategoryResult.map((post) => (
                             <div
@@ -118,7 +118,7 @@ export default function Home() {
                                 className="
                                     bg-white dark:bg-black
                                     border-b border-gray-200 dark:border-zinc-800
-                                    px-5 py-4
+                                    px-3 py-4 sm:px-5
                                     hover:bg-gray-50 dark:hover:bg-zinc-950
                                     transition-colors duration-200
                                 "

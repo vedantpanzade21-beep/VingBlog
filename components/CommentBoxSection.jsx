@@ -27,7 +27,7 @@ export default function CommentBoxSection({ onSubmit }) {
                     onChange={(e) => setContent(e.target.value)}
                     placeholder="Share your thoughts..."
                     rows={2}
-                    className="w-full resize-none bg-transparent outline-none text-sm"
+                    className="min-w-0 w-full resize-none bg-transparent text-sm outline-none"
                 />
 
                 <button

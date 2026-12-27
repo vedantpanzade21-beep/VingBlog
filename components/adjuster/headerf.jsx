@@ -7,14 +7,15 @@ export default function Headerf({
 ) {
     
     return (
-      <div className="w-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-end bg-white dark:bg-zinc-900 p-5 sm:p-7 shadow-lg">
+      <div className="flex w-full items-center justify-between gap-3 border border-zinc-200 bg-white p-4 shadow-lg dark:border-zinc-700 dark:bg-zinc-900 sm:p-6">
 
         <p
-        className='mr-36 text-gray-800 dark:text-white font-bold text-2xl tracking-tight'
+        className="min-w-0 text-base font-bold tracking-tight text-gray-800 dark:text-white sm:text-2xl"
         >Customize Your Own Blog UI</p>
         <button
         onClick={onToggle}
-        className='h-6  w-6 accent-bg flex items-center justify-center border border-cyan-50'
+        aria-label="Close customize panel"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg accent-bg"
         >
             <X 
             size={22}

@@ -30,7 +30,7 @@ export default function CustomColor() {
             <div className="flex flex-wrap items-center gap-6">
 
                 {/* Picker */}
-                <div className="w-56 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700">
+                <div className="w-full max-w-56 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700">
                     <HexColorPicker
                         color={selectedColor}
                         onChange={(newcolor) => dispatch(changeColor(newcolor))}

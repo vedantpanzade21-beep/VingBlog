@@ -110,8 +110,8 @@ export default function PostRT({ post }) {
             } else {
                 DBPost = await service.createPost({
                     ...postData,
-                    userId: userData.$id,
-                    username:userData.name
+                    userId: userData?.$id,
+                    username:userData?.name
                 });
             }
 

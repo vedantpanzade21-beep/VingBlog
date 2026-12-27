@@ -2,7 +2,7 @@ import React from 'react';
 
 const Container = ({children}) => {
     return (
-        <div>
+        <div className="w-full min-w-0">
             {children}
         </div>
     );

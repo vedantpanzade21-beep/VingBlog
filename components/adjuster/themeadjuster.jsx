@@ -27,7 +27,7 @@ export default function ThemeChange({
             </div>
 
             {/* Theme Options */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
 
                 {/* Light Theme */}
                 <button

@@ -4,9 +4,10 @@ export default function MenuBox() {
   return (
         <aside
             className="
-                fixed top-40 right-4 z-50
-                w-72 max-w-[90vw]
-                max-h-[70vh]
+                fixed top-16 right-2 z-50
+                w-[min(18rem,calc(100vw-1rem))]
+                max-h-[min(70dvh,calc(100dvh-5rem))]
+                sm:top-24 sm:right-4
                 overflow-y-auto overflow-x-hidden
                 rounded-2xl
                 bg-white dark:bg-zinc-900

@@ -55,7 +55,17 @@ export class AuthServices {
    
 async getCurrentUser() {
     try {
-        return await this.account.get();
+        const account = await this.account.get();
+
+        const profile = await service.getUser({
+            userId: account.$id
+        });
+
+        return {
+            ...account,
+            name: profile.name || account.name,
+            avatarUrl: profile.avatarUrl || null,
+        };
 
     } catch (error) {
 
@@ -71,7 +81,6 @@ async getCurrentUser() {
         throw error;
     }
 }
-
 
     // LOGOUT
     async logOut() {

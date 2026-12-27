@@ -29,7 +29,7 @@ export default function CommentsList({ comments, onDelete, onEdit, userId }) {
                 comments.map((comment) => (
                     <div
                         key={comment.$id}
-                        className="flex items-start justify-between gap-3 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+                        className="flex flex-col gap-3 rounded-xl border border-gray-200 p-3 dark:border-gray-700 sm:flex-row sm:items-start sm:justify-between sm:p-4"
                     >
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium">
@@ -50,7 +50,7 @@ export default function CommentsList({ comments, onDelete, onEdit, userId }) {
                         </div>
 
                         {comment.userId === userId && (
-                            <div className="flex gap-2">
+                            <div className="flex shrink-0 gap-2">
                                 {editingId === comment.$id ? (
                                     <>
                                         <button onClick={() => handleSave(comment)}>

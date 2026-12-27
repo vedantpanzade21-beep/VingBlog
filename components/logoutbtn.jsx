@@ -26,7 +26,7 @@ function Logoutbtn() {
             disabled={loading}
             onClick={logoutHandler}
             className="
-                h-10 w-24 rounded-xl
+                h-10 w-full rounded-xl
                 border accent-border-30
                 bg-gray-100 dark:accent-bg-70
                 text-gray-700 dark:text-gray-100

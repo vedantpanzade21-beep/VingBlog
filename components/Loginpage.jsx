@@ -100,7 +100,7 @@ function Loginpage() {
 
                 <div className="flex justify-center mb-8">
                     <Logo 
-                    className='text-cyan-800 dark:text-cyan-600'
+                    className='text-black dark:text-white'
                     />
                 </div>
 
