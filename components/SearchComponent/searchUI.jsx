@@ -1,221 +1,275 @@
 
-import React, { useEffect } from 'react';
+import{ useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import Fuse from "fuse.js";
+import { X, Search } from "lucide-react";
+
 import {
     setSearchQuery,
     clearSearchQuery,
     setisSearching
-} from '../../slices/SearchSlice';
-
-import { useDispatch, useSelector } from 'react-redux';
-import { X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+} from "../../slices/SearchSlice";
 
 export default function SearchUI() {
-    const [isSuggestion, setisSuggestion] = React.useState(false);
-    const [suggestedpost, setsuggestedpost] = React.useState([]);
-
-    const QueryS = useSelector((state) => state.search?.searchQuery);
-    const allposts = useSelector((state) => state.search?.allposts);
-
     const dispatch = useDispatch();
 
-    useEffect(() => {
-        const query = QueryS.trim().toLowerCase();
+    // Redux state
+    const QueryS = useSelector(
+        (state) => state.search?.searchQuery || ""
+    );
 
-        if (!query) {
-            setsuggestedpost([]);
+    const allposts = useSelector(
+        (state) => state.search?.allposts || []
+    );
+
+    // Local UI state
+    const [isSuggestion, setIsSuggestion] = useState(false);
+    const [debounceQ, setDebounceQ] = useState(QueryS);
+    const [dismissedPostIds, setDismissedPostIds] = useState([]);
+
+    // Fuse.js configuration
+    const fuseSearch = useMemo(() => {
+        return new Fuse(
+            Array.isArray(allposts) ? allposts : [],
+            {
+                keys: [
+                    { name: "title", weight: 0.7 },
+                    { name: "category", weight: 0.2 },
+                    { name: "username", weight: 0.1 }
+                ],
+                threshold: 0.35,
+                ignoreLocation: true,
+                minMatchCharLength: 2
+            }
+        );
+    }, [allposts]);
+
+    // Debounce search query
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebounceQ(QueryS);
+        }, 350);
+
+        return () => clearTimeout(timer);
+    }, [QueryS]);
+
+    // Reset dismissed suggestions when query changes
+    useEffect(() => {
+        setDismissedPostIds([]);
+    }, [QueryS]);
+
+    // Calculate suggestions
+    const suggestedPost = useMemo(() => {
+        const query = debounceQ.trim();
+
+        if (query.length < 2) return [];
+
+        return fuseSearch
+            .search(query)
+            .filter(
+                (result) =>
+                    !dismissedPostIds.includes(result.item.$id)
+            )
+            .slice(0, 5)
+            .map((result) => result.item);
+    }, [fuseSearch, debounceQ, dismissedPostIds]);
+
+    // Handle input
+    const handleInputChange = (value) => {
+        dispatch(setSearchQuery(value));
+
+        if (!value.trim()) {
+            setIsSuggestion(false);
             return;
         }
 
-        const suggestedpost = allposts.filter((post) => {
-            return post.title.trim().toLowerCase().includes(query);
-        });
-
-        setsuggestedpost(suggestedpost);
-
-    }, [allposts, QueryS]);
-
-    const handleInputChange = (value) => {
-        setisSuggestion(true);
-
-        if (!value.trim()) {
-            dispatch(clearSearchQuery());
-            setisSuggestion(false);
-        }
-
-        dispatch(setSearchQuery(value));
+        setIsSuggestion(true);
     };
 
+    // Clear search
+    const handleClearSearch = () => {
+        dispatch(clearSearchQuery());
+        setIsSuggestion(false);
+        setDismissedPostIds([]);
+    };
+
+    // Search on Enter
     const handleKeyDown = (e) => {
-        if (e.key === 'Enter' && QueryS.trim()) {
+        if (e.key === "Enter" && QueryS.trim()) {
             dispatch(setisSearching(true));
-            setisSuggestion(false);
+            setIsSuggestion(false);
+        }
+
+        if (e.key === "Escape") {
+            setIsSuggestion(false);
         }
     };
+
+    // Dismiss one suggestion
+    const handleDismissSuggestion = (postId) => {
+        setDismissedPostIds((prev) =>
+            prev.includes(postId)
+                ? prev
+                : [...prev, postId]
+        );
+    };
+
+    // Avoid showing suggestions for an outdated debounced query
+    const isQuerySettled = QueryS.trim() === debounceQ.trim();
 
     return (
-        <div className="
-            relative
-            w-full min-w-0
-            h-12 sm:h-14
-            flex items-center
-        ">
+        <div className="relative w-full min-w-0 h-12 sm:h-14 flex items-center">
 
-            {/* Search Input */}
-            <input
-                id="input1234"
-                placeholder="Search Your Idea..."
-                className="
-                    w-full h-full
-                    min-w-0
-                    pl-4 pr-12
-                    text-sm sm:text-base lg:text-lg
-                    font-medium
-                    rounded-xl sm:rounded-2xl
-                    text-gray-900 dark:text-white
-                    bg-gray-100 dark:bg-zinc-900
-                    border border-gray-300 dark:border-zinc-700
-                    placeholder:text-gray-500 dark:placeholder:text-gray-400
-                    outline-none
-                    focus:border-emerald-600
-                    focus:ring-2 focus:ring-emerald-500/20
-                    transition-all duration-200
-                "
-                value={QueryS}
-                onChange={(e) => handleInputChange(e.target.value)}
-                onKeyDown={handleKeyDown}
-            />
+            {/* Search input */}
+            <div className="relative flex items-center w-full h-full">
 
-            {/* Clear Button */}
-            {QueryS && (
-                <button
-                    type="button"
-                    onClick={() => {
-                        dispatch(clearSearchQuery());
-                        setisSuggestion(false);
+                <Search
+                    size={19}
+                    className="absolute left-4 text-gray-500 pointer-events-none"
+                />
+
+                <input
+                    id="input1234"
+                    type="text"
+                    placeholder="Search Curious Post..."
+                    value={QueryS}
+                    onChange={(e) =>
+                        handleInputChange(e.target.value)
+                    }
+                    onKeyDown={handleKeyDown}
+                    onFocus={() => {
+                        if (QueryS.trim().length >= 2) {
+                            setIsSuggestion(true);
+                        }
                     }}
-                    className="
-                        absolute right-3
-                        top-1/2 -translate-y-1/2
-                        p-1.5
-                        rounded-lg
-                        text-gray-500 dark:text-gray-400
-                        hover:text-red-500
-                        hover:bg-gray-200 dark:hover:bg-zinc-800
-                        transition-colors
-                    "
-                >
-                    <X size={19} />
-                </button>
-            )}
+                    className="w-full h-full text-gray-800 dark:text-gray-100 pl-11 pr-12 rounded-xl outline-none"
+                    autoComplete="off"
+                    aria-label="Search posts"
+                    aria-expanded={
+                        isSuggestion &&
+                        isQuerySettled &&
+                        suggestedPost.length > 0
+                    }
+                />
 
-            {/* Suggested Posts */}
-            {isSuggestion && suggestedpost.length > 0 && (
-                <div className="
-                    absolute
-                    top-full left-0
-                    mt-2
-                    w-full
-                    z-50
-                    overflow-hidden
-                    rounded-xl sm:rounded-2xl
-                    bg-white dark:bg-zinc-900
-                    border border-gray-200 dark:border-zinc-700
-                    shadow-xl
-                ">
+                {/* Clear button */}
+                {QueryS && (
+                    <button
+                        type="button"
+                        onClick={handleClearSearch}
+                        className="absolute right-3 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 dark:text-white transition"
+                        aria-label="Clear search"
+                    >
+                        <X size={19} />
+                    </button>
+                )}
+            </div>
 
-                    {/* Dropdown Header */}
+            {/* Suggestions */}
+            {isSuggestion &&
+                isQuerySettled &&
+                suggestedPost.length > 0 && (
                     <div className="
-                        px-4 sm:px-5 py-3
-                        flex items-center justify-between
-                        border-b border-gray-200 dark:border-zinc-700
+                        absolute top-full left-0 right-0 z-50
+                        mt-2 overflow-hidden
+                        rounded-xl border border-gray-200
+                        dark:border-gray-700
+                        bg-white dark:bg-gray-900
+                        shadow-xl
                     ">
-                        <span className="
-                            text-[11px] sm:text-xs
-                            font-bold uppercase tracking-wider
-                            text-gray-500 dark:text-gray-400
+
+                        {/* Header */}
+                        <div className="
+                            px-4 py-3
+                            border-b border-gray-200
+                            dark:border-gray-700
+                            flex items-center justify-between
                         ">
-                            Suggested Posts
-                        </span>
+                            <p className="text-sm font-semibold text-gray-600 dark:text-gray-200 ">
+                                Suggested Posts
+                            </p>
 
-                        <span className="
-                            text-xs font-medium
-                            text-gray-400
-                        ">
-                            {suggestedpost.length} results
-                        </span>
-                    </div>
+                            <span className="text-xs text-gray-500 dark:text-gray-200">
+                                {suggestedPost.length} results
+                            </span>
+                        </div>
 
-                    {/* Suggestions */}
-                    <ul className="
-                        max-h-64 sm:max-h-80
-                        overflow-y-auto
-                        p-2
-                    ">
-                        {suggestedpost.slice(0, 5).map((post) => (
-                            <li key={post.$id}>
-                                <div className="
-                                    flex items-center
-                                    gap-2 sm:gap-3
-                                    p-2.5 sm:p-3
-                                    rounded-xl
-                                    hover:bg-gray-100
-                                    dark:hover:bg-zinc-800
-                                    transition-colors duration-200
-                                ">
-
+                        {/* Results */}
+                        <ul>
+                            {suggestedPost.map((post) => (
+                                <li
+                                    key={post.$id}
+                                    className="
+                                        flex items-center justify-between
+                                        gap-3 px-4 py-3
+                                        border-b last:border-b-0
+                                        border-gray-100 dark:border-gray-800
+                                        hover:bg-gray-50 dark:hover:bg-gray-800
+                                        transition
+                                    "
+                                >
                                     <Link
                                         to={`/post/${post.$id}`}
-                                        onClick={() => setisSuggestion(false)}
+                                        onClick={() =>
+                                            setIsSuggestion(false)
+                                        }
                                         className="flex-1 min-w-0"
                                     >
                                         <h3 className="
-                                            text-sm sm:text-base
-                                            font-semibold
-                                            text-gray-800 dark:text-gray-100
-                                            truncate
+                                            text-sm font-medium
+                                            truncate text-gray-800 dark:text-white
                                         ">
                                             {post.title}
                                         </h3>
 
                                         <p className="
-                                            text-xs
-                                            text-gray-500 dark:text-gray-400
-                                            mt-1
+                                            text-xs text-gray-500 dark:text-gray-300 mt-1
                                         ">
-                                            Read article →
+                                            {post.category || "Article"}
                                         </p>
                                     </Link>
 
+                                    {/* Dismiss suggestion */}
                                     <button
                                         type="button"
-                                        onClick={() => {
-                                            setsuggestedpost((prev) =>
-                                                prev.filter(
-                                                    (item) => item.$id !== post.$id
-                                                )
-                                            );
-                                        }}
+                                        onClick={() =>
+                                            handleDismissSuggestion(post.$id)
+                                        }
                                         className="
-                                            shrink-0
-                                            p-2 rounded-lg
-                                            text-gray-400
+                                            shrink-0 p-2 rounded-full
+                                            text-gray-500
                                             hover:text-red-500
-                                            hover:bg-red-50
-                                            dark:hover:bg-red-500/10
-                                            transition-colors
+                                            hover:bg-gray-200
+                                            dark:hover:bg-gray-700
+                                            transition
                                         "
+                                        aria-label={`Dismiss ${post.title}`}
                                     >
                                         <X size={17} />
                                     </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
 
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            )}
-
+            {/* No results */}
+            {isSuggestion &&
+                isQuerySettled &&
+                QueryS.trim().length >= 2 &&
+                suggestedPost.length === 0 && (
+                    <div className="
+                        absolute top-full left-0 right-0 z-50
+                        mt-2 p-4 rounded-xl
+                        border border-gray-200 dark:border-gray-700
+                        bg-white dark:bg-gray-900 shadow-xl
+                    ">
+                        <p className="text-sm text-gray-500 dark:text-gray-200 text-center">
+                            No matching posts found.
+                        </p>
+                    </div>
+                )}
         </div>
     );
 }

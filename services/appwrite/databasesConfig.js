@@ -1,5 +1,5 @@
 
-import conf from '../conf/confi';
+import conf from '../../conf/confi';
 import { Client, TablesDB, Storage, Query, ID } from 'appwrite';
 
 export class DServices {
@@ -80,7 +80,7 @@ export class DServices {
         }
     }
 // CREATE USER
-async createUser({ userId, name }) {
+async createUser({ userId, name , title }) {
     try {
         return await this.databases.createRow({
             databaseId: conf.VITEDATABASEID,
@@ -88,7 +88,8 @@ async createUser({ userId, name }) {
             rowId: ID.unique(),
             data: {
                 userId,
-                name
+                name,
+                title
             }
         });
     } catch (error) {
@@ -98,10 +99,13 @@ async createUser({ userId, name }) {
 }
 async getUser({ userId }) {
     try {
+           if (!userId) {
+            throw new Error("userId is required");
+        }
         const result = await this.databases.listRows({
             databaseId: conf.VITEDATABASEID,
             tableId: conf.VITEUSERTABLEID,
-            queries: [Query.equal("userId", userId)]
+            queries: [Query.equal("userId", [userId])]
         });
 
         return result?.rows[0] || null;
@@ -143,13 +147,19 @@ async getUser({ userId }) {
 
     // GET ALL POSTS
     async getPosts({
-        queries = [Query.equal("status", "active")]
+        querys = Query.equal("status", "active"),
+        limit = 10,
+        page = 1
     } = {}) {
         try {
             return await this.databases.listRows({
                 databaseId: conf.VITEDATABASEID,
                 tableId: conf.VITETABLEID,
-                queries
+                queries : [
+                    querys,
+                    Query.limit(limit),
+                    Query.offset((page - 1) * limit)
+                ]
             });
         } catch (error) {
             console.error("getPosts:", error);
@@ -563,6 +573,116 @@ async removeAvatar({ rowId, fileId }) {
             throw error
         }
     }
+
+  
+async createFeedBacks({
+    userId,
+    type,
+    description = "",
+    rating = null
+}) {
+    try {
+        if (!userId) throw new Error("User ID is required");
+
+        const allowedTypes = ["General", "Bug", "Feature"];
+
+        if (!allowedTypes.includes(type)) {
+            throw new Error("Invalid Feedback Type");
+        }
+
+        if (
+            rating !== null &&
+            (!Number.isInteger(rating) || rating < 1 || rating > 5)
+        ) {
+            throw new Error("Rating must be between 1 and 5");
+        }
+
+        return await this.databases.createRow({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEFEEDBACKSTABLEID,
+            rowId: ID.unique(),
+
+            data: {
+                userId,
+                type,
+                description: description.trim(),
+                rating,
+                Status: "Pending"
+            }
+        });
+
+    } catch (error) {
+        console.log("Appwrite service :: createFeedBacks :: error", error);
+        throw error;
+    }
+}
+
+async getFeedBacks() {
+    try {
+        return await this.databases.listRows({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEFEEDBACKSTABLEID
+        });
+
+    } catch (error) {
+        console.log("Appwrite service :: getFeedBacks :: error", error);
+        throw error;
+    }
+}
+
+async updateFeedBackStatus({ rowId, Status }) {
+    try {
+        const allowedStatus = [
+            "Resolved",
+            "Reviewing",
+            "Pending"
+        ];
+
+        if (!rowId) throw new Error("Feedback row ID is required");
+
+        if (!allowedStatus.includes(Status)) {
+            throw new Error("Invalid Feedback Status");
+        }
+
+        return await this.databases.updateRow({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEFEEDBACKSTABLEID,
+            rowId,
+
+            data: {
+                Status
+            }
+        });
+
+    } catch (error) {
+        console.log("Appwrite service :: updateFeedBackStatus :: error", error);
+        throw error;
+    }
+}
+
+async getFeedBackByType({ type }) {
+    try {
+        const allType = ["General", "Bug", "Feature"];
+
+        if (!allType.includes(type)) {
+            throw new Error("Invalid Feedback Type");
+        }
+
+        return await this.databases.listRows({
+            databaseId: conf.VITEDATABASEID,
+            tableId: conf.VITEFEEDBACKSTABLEID,
+
+            queries: [
+                Query.equal("type", type)
+            ]
+        });
+
+    } catch (error) {
+        console.log("Appwrite service :: getFeedBackByType :: error", error);
+        throw error;
+    }
+}
+
 }
 const service = new DServices();
 

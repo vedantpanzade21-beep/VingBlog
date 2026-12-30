@@ -1,32 +1,35 @@
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LoaderCircle, ShieldCheck } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-
-export default function Protected({ children, authenticated = true }) {
+import isOwner from '../services/Authorization'
+export default function Protected({ children, authenticated = true  , ownerOnly = false}) {
 
     const naviforce = useNavigate();
 
     const [loading, setloading] = useState(true);
 
-    const isAuthenticated = useSelector(
-        (state) => state.auth?.status
+    const {userData , status} = useSelector(
+        (state) => state.auth
     );
 
     useEffect(() => {
 
-        if (authenticated && !isAuthenticated) {
+        if (authenticated && !status) {
             naviforce('/signin', {  replace : true});
         }
-        else if (!authenticated && isAuthenticated) {
+        else if (!authenticated && status) {
             naviforce('/', { replace: true });
+        }
+        else if(status && ownerOnly && !isOwner(userData)){
+            naviforce('/owner' , {replace : true})
         }
         else {
             setloading(false);
         }
 
-    }, [isAuthenticated, naviforce, authenticated]);
+    }, [status, naviforce, userData , authenticated , ownerOnly]);
 
     if (loading) {
         return (

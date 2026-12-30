@@ -1,11 +1,11 @@
 
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate , Link } from 'react-router-dom';
+import OwnerButton from './ownerButton';
 import { Container, Logo } from '../indexs';
 import Adjustbtn from '../Adjustbtn';
 import UserButton from '../USER SETTING INFORMATION/LogUserLogo/UserLogo';
-import service from '../../appwrite/databasesConfig';
-
+import service from '../../services/appwrite/databasesConfig';
 function Header({ isOpen, onToggle , isCick }) {
     const authstatus = useSelector((state) => state.auth?.status);
     const naviforce = useNavigate();
@@ -15,11 +15,11 @@ function Header({ isOpen, onToggle , isCick }) {
         : null;
     const navTitle = [
         { name: "Home", slug: '/', isactive: true },
-        { name: "Login", slug: '/login', isactive: !authstatus },
-        { name: "SignIN", slug: '/signin', isactive: !authstatus },
-        { name: "All Posts", slug: '/all-posts', isactive: authstatus },
-        { name: "Add Post", slug: '/add-post', isactive: authstatus },
-        { name: "Saved Posts", slug: '/saved-posts', isactive: authstatus }
+        { name: "Get Started →", slug: '/login', isactive: !authstatus },
+        { name: "SignUP", slug: '/signin', isactive: !authstatus },
+        { name: "ALLPosts", slug: '/all-posts', isactive: authstatus },
+        { name: "CreatePost +", slug: '/add-post', isactive: authstatus },
+        { name: "SavedPosts ⫫", slug: '/saved-posts', isactive: authstatus },
     ];
 
     return (
@@ -31,9 +31,13 @@ function Header({ isOpen, onToggle , isCick }) {
                 gap-4 sm:gap-6
                 px-4 sm:px-6 lg:px-10
                 py-4
-                
             ">
-                <Logo className="text-white shrink-0" />
+                <Link 
+                to ='/'
+                >
+        <Logo className="text-white shrink-0" />
+                </Link>
+                
 
                 <div className="w-full sm:w-auto">
                     <ul className="
@@ -49,6 +53,8 @@ function Header({ isOpen, onToggle , isCick }) {
                                 className="
                                     text-gray-200
                                     font-bold
+                                    border accent-border-70 p-2 
+                                    rounded-lg
                                     text-xs sm:text-sm lg:text-base
                                     hover:text-white
                                     transition-colors duration-200
@@ -78,6 +84,9 @@ function Header({ isOpen, onToggle , isCick }) {
                              />
                            </li>
                         )}
+                       <li className='shrink-0 border accent-border-70 rounded-lg'>
+                         <OwnerButton/>
+                        </li>
                     </ul>
                 </div>
             </nav>

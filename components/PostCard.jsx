@@ -1,5 +1,5 @@
 
-import service from "../appwrite/databasesConfig";
+import service from "../services/appwrite/databasesConfig";
 import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import {

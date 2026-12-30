@@ -1,6 +1,6 @@
 
 import { useSelector } from "react-redux";
-import service from "../../../appwrite/databasesConfig";
+import service from "../../../services/appwrite/databasesConfig";
 
 export default function User() {
     const  userData  = useSelector((state) => state.auth?.userData);

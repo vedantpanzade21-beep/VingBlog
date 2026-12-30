@@ -14,7 +14,7 @@ export default function UserButton ({
                 group flex h-10 w-10 shrink-0
                 items-center justify-center
                 overflow-hidden rounded-full
-
+                cursor-pointer
                 border-2 accent-border-90
                 accent-bg-50 accent-text-80
 

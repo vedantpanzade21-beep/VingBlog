@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import service from '../appwrite/databasesConfig';
+import service from '../services/appwrite/databasesConfig';
 import {PostRT , Container} from '../components/indexs';
 
 

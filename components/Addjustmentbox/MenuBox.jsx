@@ -1,4 +1,4 @@
-import React from 'react'
+
 import Category from '../Filterisation/Catogory';
 export default function MenuBox() {
   return (

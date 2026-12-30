@@ -1,18 +1,24 @@
 import React from 'react';
 import {Container, PostCard} from '../components/indexs'
-import service from '../appwrite/databasesConfig';
+import service from '../services/appwrite/databasesConfig';
+import Pagination from '../components/Pagination/Pagination';
 
 export default function Allpost() {
     const [posts , setposts] = React.useState([]);
+    const [currentPage, setCurrentPage] = React.useState(1);
+    const [totalpage, settotalpage] = React.useState(0);
+    let limit = 2;
     React.useEffect(() => {
         service.getPosts({
-            queries: []
+            limit : limit,
+            page : currentPage
         }).then((postss) => {
             if(postss){
                 setposts(postss.rows);
+                settotalpage(Math.ceil(postss.total / limit))
             }
         })
-    } , [])
+    } , [currentPage])
 
 return (
     <div className="min-h-screen w-full bg-gray-100 dark:bg-zinc-900   py-10 px-4 sm:px-6">
@@ -91,7 +97,13 @@ return (
                     </p>
                 </div>
             )}
-
+            <div>
+                <Pagination 
+                onPageChange={setCurrentPage}
+                totalPages={totalpage}
+                currentPage={currentPage}
+                />
+            </div>
         </Container>
     </div>
 );

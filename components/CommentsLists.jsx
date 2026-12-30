@@ -22,7 +22,7 @@ export default function CommentsList({ comments, onDelete, onEdit, userId }) {
     return (
         <div className="space-y-4">
             {comments.length === 0 ? (
-                <p className="text-gray-500 text-sm">
+                <p className="text-gray-500  text-sm">
                     No comments yet. Be the first to comment!
                 </p>
             ) : (
@@ -33,14 +33,14 @@ export default function CommentsList({ comments, onDelete, onEdit, userId }) {
                     >
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-medium">
-                                {comment.username || "User"}
+                                {comment?.name || "User"}
                             </p>
 
                             {editingId === comment.$id ? (
                                 <input
                                     value={editText}
                                     onChange={(e) => setEditText(e.target.value)}
-                                    className="w-full mt-2 p-2 rounded-lg border dark:bg-zinc-800"
+                                    className="w-full mt-2 p-2 rounded-lg bord bg-zinc-800 dark:bg-zinc-200"
                                 />
                             ) : (
                                 <p className="mt-1 text-sm text-gray-600 dark:text-gray-300 wrap-break-word">
@@ -54,21 +54,29 @@ export default function CommentsList({ comments, onDelete, onEdit, userId }) {
                                 {editingId === comment.$id ? (
                                     <>
                                         <button onClick={() => handleSave(comment)}>
-                                            <Check size={17} />
+                                            <Check size={17}
+                                            className='dark:text-white'
+                                            />
                                         </button>
 
                                         <button onClick={() => setEditingId(null)}>
-                                            <X size={17} />
+                                            <X size={17} 
+                                              className='dark:text-white'
+                                            />
                                         </button>
                                     </>
                                 ) : (
                                     <>
                                         <button onClick={() => handleEdit(comment)}>
-                                            <Pencil size={17} />
+                                            <Pencil size={17} 
+                                              className='dark:text-white'
+                                            />
                                         </button>
 
                                         <button onClick={() => onDelete(comment.$id)}>
-                                            <Trash2 size={17} />
+                                            <Trash2 size={17} 
+                                              className='dark:text-white'
+                                            />
                                         </button>
                                     </>
                                 )}

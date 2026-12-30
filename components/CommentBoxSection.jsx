@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MessageCircle , Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 export default function CommentBoxSection({ onSubmit }) {
     const [content, setContent] = useState('');
     const SubmitHandler = async (e) => {
@@ -14,12 +14,6 @@ export default function CommentBoxSection({ onSubmit }) {
             onSubmit={SubmitHandler}
             className="w-full space-y-3"
         >
-            <div className="flex items-center gap-2">
-                <MessageCircle size={20} />
-                <h3 className="font-semibold text-lg">
-                    Write a comment
-                </h3>
-            </div>
 
             <div className="flex items-end gap-2 rounded-xl border border-gray-300 dark:border-gray-700 p-3 focus-within:border-blue-500 transition-colors">
                 <textarea
@@ -27,7 +21,7 @@ export default function CommentBoxSection({ onSubmit }) {
                     onChange={(e) => setContent(e.target.value)}
                     placeholder="Share your thoughts..."
                     rows={2}
-                    className="min-w-0 w-full resize-none bg-transparent text-sm outline-none"
+                    className="min-w-0 w-full text-zinc-700 dark:text-zinc-200  resize-none bg-transparent text-sm outline-none"
                 />
 
                 <button

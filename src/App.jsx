@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import authservice from '../appwrite/authantication';
+import authservice from '../services/appwrite/authantication';
 import { useDispatch  , useSelector} from 'react-redux';
 import { login, logOut } from '../slices/slices';
 import { Header, Footer, Logo } from "../components/indexs";

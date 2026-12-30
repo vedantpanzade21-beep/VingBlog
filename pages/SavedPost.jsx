@@ -2,7 +2,7 @@ import  { useEffect, useState } from "react";
 import { Bookmark, BookOpen } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 
-import service from "../appwrite/databasesConfig";
+import service from "../services/appwrite/databasesConfig";
 import { setBookMark } from "../slices/bookMarkSlice";
 import PostCard from "../components/PostCard";
 
@@ -16,32 +16,58 @@ export default function SavedPost() {
     const [savedPosts, setSavedPosts] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        if(!userId) return;
-        const fetchPosts = async () => {
-            try {
-                setLoading(true);
-                const data = await service.getUserBookMarks(userId);
-                dispatch(setBookMark(data.rows));
-                if(data.rows.length === 0){
-                    setSavedPosts([]);
-                    return;
-                }
-                const posts = Promise.all(
-                    data.rows.map((postBook) => 
-                     service.getPost({rowId :postBook.postId})
-                    )
-                )
-                setSavedPosts((await posts).filter(Boolean));
-            } catch (error) {
-                console.log("Error from fetchPosts" , error);
-            } finally{
-                setLoading(false);
+   useEffect(() => {
+    if (!userId) {
+        setSavedPosts([]);
+        setLoading(false);
+        return;
+    }
+
+    const fetchPosts = async () => {
+        try {
+            setLoading(true);
+
+            const data = await service.getUserBookMarks(userId);
+
+            const bookmarks = data.rows || [];
+
+            dispatch(setBookMark(bookmarks));
+
+            if (bookmarks.length === 0) {
+                setSavedPosts([]);
+                return;
             }
-            
+
+            const posts = await Promise.all(
+                bookmarks.map(async (bookmark) => {
+                    try {
+                        return await service.getPost({rowId : bookmark.postId});
+                    } catch (error) {
+                        if (Number(error.code) === 404) {
+                            console.warn(
+                                "Bookmarked post no longer exists:",
+                                bookmark.postId
+                            );
+                            return null;
+                        }
+
+                        throw error;
+                    }
+                })
+            );
+
+            setSavedPosts(posts.filter(Boolean));
+
+        } catch (error) {
+            console.error("Error from fetchPosts:", error);
+        } finally {
+            setLoading(false);
         }
-        fetchPosts();
-    } , [dispatch,userId])
+    };
+
+    fetchPosts();
+
+}, [dispatch, userId]);
     
     return (
         <div className="min-h-screen bg-gray-50 px-4 py-10 dark:bg-gray-950">

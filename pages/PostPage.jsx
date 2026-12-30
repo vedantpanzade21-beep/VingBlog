@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { Container } from "../components/indexs";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import parse from "html-react-parser";
-
+import FeedbackInvite from "../components/USER SETTING INFORMATION/Feedback/FeedBackInvite";
 import {
   ArrowLeft,
   CalendarDays,
@@ -22,7 +22,7 @@ import {
   updatetComment,
 } from "../slices/commentSlice";
 
-import service from "../appwrite/databasesConfig";
+import service from "../services/appwrite/databasesConfig";
 import { useSelector, useDispatch } from "react-redux";
 
 import CommentButton from "../components/CommentButton";
@@ -505,7 +505,7 @@ export default function PostPage() {
           <article className="
     article-content
     prose prose-base sm:prose-lg
-    max-w-none break-words
+    max-w-none wrap-break-word
     text-gray-800 dark:text-zinc-200
     dark:prose-invert
 ">
@@ -673,12 +673,6 @@ export default function PostPage() {
                     className="text-gray-500 dark:text-zinc-400"
                   />
 
-                  <h3 className="
-                    text-sm font-bold
-                    text-gray-800 dark:text-white
-                  ">
-                    Write your comment
-                  </h3>
                 </div>
 
                 <CommentBoxSection
@@ -709,7 +703,7 @@ export default function PostPage() {
                     mb-4 flex h-14 w-14 items-center justify-center
                     rounded-2xl
                     bg-gray-100 dark:bg-zinc-800
-                    text-gray-400 dark:text-zinc-500
+                    text-gray-400 dark:text-zinc-200
                   ">
                     <MessageCircle size={26} />
                   </div>
@@ -734,6 +728,7 @@ export default function PostPage() {
           </section>
               )}
         </div>
+        <FeedbackInvite />
       </Container>
     </main>
   );

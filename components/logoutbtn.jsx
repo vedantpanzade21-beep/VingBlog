@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import authservice from '../appwrite/authantication';
+import authservice from '../services/appwrite/authantication';
 import { logOut } from '../slices/slices';
 
 function Logoutbtn() {

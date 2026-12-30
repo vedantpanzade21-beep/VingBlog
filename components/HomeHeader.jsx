@@ -9,7 +9,7 @@ export default function HomeHeader({
     onToggle
 }) {
     return (
-       <header className="
+    <header className="
     sticky top-0 z-30
     w-full min-h-16 sm:min-h-20
     flex flex-wrap sm:flex-nowrap

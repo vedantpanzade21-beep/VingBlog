@@ -1,5 +1,5 @@
 
-import conf from '../conf/confi';
+import conf from '../../conf/confi';
 import { Client, Account, ID } from 'appwrite';
 import service from './databasesConfig';
 export class AuthServices {
@@ -27,7 +27,8 @@ export class AuthServices {
             if (userAccount) {
                 await service.createUser({
                     userId: userAccount.$id,
-                    name
+                    name,
+                    title: "me.",
                 })
                 return await this.login({ email, password });
             }
@@ -63,8 +64,8 @@ async getCurrentUser() {
 
         return {
             ...account,
-            name: profile.name || account.name,
-            avatarUrl: profile.avatarUrl || null,
+            name: profile?.name || account.name,
+            avatarUrl: profile?.avatarUrl || null,
         };
 
     } catch (error) {

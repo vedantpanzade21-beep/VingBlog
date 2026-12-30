@@ -8,7 +8,7 @@ import {
 } from '../indexs';
 
 import { useForm } from 'react-hook-form';
-import service from '../../appwrite/databasesConfig';
+import service from '../../services/appwrite/databasesConfig';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { UserCircle } from 'lucide-react';

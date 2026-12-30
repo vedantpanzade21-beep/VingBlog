@@ -1,6 +1,6 @@
 
 import React from 'react';
-import service from '../appwrite/databasesConfig';
+import service from '../services/appwrite/databasesConfig';
 import { useSelector } from 'react-redux';
 
 export const useCategory = () => {

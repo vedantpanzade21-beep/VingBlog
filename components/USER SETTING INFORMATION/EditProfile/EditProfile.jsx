@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { upadateUser } from "../../../slices/slices";
-import service from "../../../appwrite/databasesConfig";
+import service from "../../../services/appwrite/databasesConfig";
 import { useNavigate } from "react-router-dom";
 function EditProfile() {
     const  userData  = useSelector((state) => state.auth?.userData);

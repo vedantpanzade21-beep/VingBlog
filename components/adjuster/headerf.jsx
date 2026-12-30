@@ -1,6 +1,4 @@
 import { X } from 'lucide-react';
-import {} from 'react';
-
 export default function Headerf({
   onToggle,
 }

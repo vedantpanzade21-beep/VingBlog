@@ -14,6 +14,7 @@ import Editpost from '../pages/Editpost.jsx'
 import PostPage from '../pages/PostPage.jsx'
 import AddPost from '../pages/addPost.jsx'
 import SavedPost from '../pages/SavedPost.jsx'
+import OwnerDashBoard from '../pages/OwnerDashBoard.jsx'
 import EditProfile from '../components/USER SETTING INFORMATION/EditProfile/EditProfile.jsx'
 const router = createBrowserRouter([
   {
@@ -77,6 +78,16 @@ const router = createBrowserRouter([
         element : (
           <Protected authenticated = {true}>
             <EditProfile />
+          </Protected>
+        )
+       },
+       {
+        path : '/owner',
+        element : (
+          <Protected 
+          authenticated = {true} 
+          ownerOnly= {true}>
+            <OwnerDashBoard />
           </Protected>
         )
        },

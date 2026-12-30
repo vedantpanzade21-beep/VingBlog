@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Editor } from '@tinymce/tinymce-react';
 import { Controller } from 'react-hook-form';
-import service from '../appwrite/databasesConfig';
+import service from '../services/appwrite/databasesConfig';
 
 function useIsDark() {
     const [isDark, setIsDark] = useState(() =>

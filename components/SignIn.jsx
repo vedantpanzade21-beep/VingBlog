@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useDispatch } from "react-redux";
 import { Logo, Inputbox, Cobutton } from './indexs';
 import { useNavigate } from 'react-router-dom';
-import authservice from '../appwrite/authantication';
+import authservice from '../services/appwrite/authantication';
 import { useForm } from 'react-hook-form';
 import { login } from '../slices/slices';
 import Showbutton from './showbutton';
